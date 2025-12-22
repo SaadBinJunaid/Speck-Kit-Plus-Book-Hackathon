@@ -1,83 +1,68 @@
-import type {ReactNode} from 'react';
+import React from 'react';
 import clsx from 'clsx';
-import Heading from '@theme/Heading';
 import styles from './styles.module.css';
+import ModuleCard from '../ModuleCard';
 
-type FeatureItem = {
+type ModuleItem = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
-  description: ReactNode;
+  description: string;
+  link: string;
+  color: string;
 };
 
-const FeatureList: FeatureItem[] = [
+const ModuleList: ModuleItem[] = [
   {
-    title: 'The Robotic Nervous System (ROS 2)',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Master ROS 2 for robot control: Nodes, Topics, Services, and bridging Python agents to ROS controllers using rclpy. Understand URDF for humanoid robots.
-      </>
-    ),
+    title: 'Introduction',
+    description: 'Getting started with Physical AI & Humanoid Robotics',
+    link: '/docs/01-introduction/intro',
+    color: 'purple',
   },
   {
-    title: 'The Digital Twin (Gazebo & Unity)',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Simulate physics, gravity, and collisions in Gazebo. High-fidelity rendering and human-robot interaction in Unity. Simulate sensors like LiDAR, Depth Cameras, and IMUs.
-      </>
-    ),
+    title: 'Module 1 - ROS2',
+    description: 'Learn the fundamentals of Robot Operating System 2',
+    link: '/docs/02-module-1-ros2/ros2-basics',
+    color: 'teal',
   },
   {
-    title: 'The AI-Robot Brain (NVIDIA Isaac™)',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
-    description: (
-      <>
-        Advanced perception and training with NVIDIA Isaac Sim for photorealistic simulation and synthetic data. Isaac ROS for hardware-accelerated VSLAM and navigation. Nav2 for path planning.
-      </>
-    ),
+    title: 'Module 2 - Digital Twin',
+    description: 'Explore creating and managing digital replicas of physical robotic systems',
+    link: '/docs/03-module-2-digital-twin/simulation',
+    color: 'slate',
   },
   {
-    title: 'Vision-Language-Action (VLA)',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Converge LLMs and Robotics: Voice-to-Action with OpenAI Whisper, Cognitive Planning with LLMs to translate natural language into ROS 2 actions.
-      </>
-    ),
+    title: 'Module 3 - NVIDIA Isaac',
+    description: 'Master NVIDIA Isaac for developing AI-powered robotic applications',
+    link: '/docs/04-module-3-nvidia-isaac/perception',
+    color: 'indigo',
   },
   {
-    title: 'Capstone: The Autonomous Humanoid',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Build a simulated humanoid robot that receives voice commands, plans paths, navigates obstacles, identifies objects with computer vision, and manipulates them.
-      </>
-    ),
+    title: 'Module 4 - VLA Intelligence',
+    description: 'Discover Vision-Language-Action models for intelligent robotic systems',
+    link: '/docs/05-module-4-vla/vla-intelligence',
+    color: 'purple',
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+function ModuleFeature({title, description, link, color}: ModuleItem) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
+    <div className={clsx('col col--3')}>
+      <ModuleCard
+        title={title}
+        description={description}
+        link={link}
+        color={color}
+      />
     </div>
   );
 }
 
-export default function HomepageFeatures(): ReactNode {
+export default function HomepageFeatures(): JSX.Element {
   return (
     <section className={styles.features}>
       <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+        <div className="row" style={{gap: '1rem', justifyContent: 'center'}}>
+          {ModuleList.map((props, idx) => (
+            <ModuleFeature key={idx} {...props} />
           ))}
         </div>
       </div>

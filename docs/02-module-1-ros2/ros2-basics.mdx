@@ -1,0 +1,362 @@
+---
+id: ros2-basics
+title: "ROS2 Distributed Architecture"
+sidebar_position: 2
+slug: /02-module-1-ros2/ros2-basics
+---
+
+# ROS2 Distributed Architecture: Computational Coordination Framework
+
+This research module examines the distributed computing architecture underlying autonomous systems, with particular focus on the Robot Operating System 2 (ROS2) as a framework for coordinating computational processes across multi-agent systems. We explore how autonomous drones and medical assistant robots leverage this architecture for real-time decision making and environmental interaction.
+
+## Architectural Foundation: Decentralized Coordination
+
+ROS2 represents a paradigm shift from monolithic control systems to distributed computational frameworks. Rather than centralizing processing in single nodes, ROS2 enables autonomous agents to distribute computational tasks across specialized processes that communicate through standardized interfaces. This architectural approach mirrors biological systems where cognitive functions emerge from coordinated neural networks rather than centralized processing centers.
+
+### Architectural Innovations in ROS2
+
+- **Distributed Data Systems**: Implementation of DDS (Data Distribution Service) for real-time communication
+- **Multi-Agent Coordination**: Enhanced frameworks for coordinating multiple autonomous entities
+- **Security Integration**: Native security protocols for protected communication channels
+- **Quality of Service Configurability**: Adjustable reliability parameters for diverse operational contexts
+
+### Computational Architecture Visualization
+
+```mermaid
+graph LR
+    A[Autonomous Drone Node] -.-> B{DDS Communication Layer}
+    C[Sensor Processing Node] -.-> B
+    D[Navigation Planning Node] -.-> B
+    E[Control Systems Node] -.-> B
+    F[Medical Assistant Node] -.-> B
+
+    B -->|Real-time Data| G[Environmental Perception]
+    B -->|Command Protocols| H[Action Execution]
+    B -->|Safety Protocols| I[Emergency Response]
+
+    style A fill:#e1f5fe
+    style F fill:#fff3e0
+    style B fill:#f3e5f5
+    style G fill:#e8f5e8
+    style H fill:#fce4ec
+    style I fill:#fff3e0
+```
+
+The above framework demonstrates distributed computational coordination:
+- **Data Streaming**: Real-time sensor fusion across multiple nodes
+- **Command Distribution**: Coordinated action execution across systems
+- **Safety Protocols**: Emergency response coordination mechanisms
+
+## Computational Nodes: Specialized Processing Units
+
+Computational nodes serve as specialized processing units within the distributed architecture. Each node encapsulates specific computational responsibilities while maintaining communication protocols with other nodes. In autonomous drone applications, nodes might handle navigation, sensor processing, or communication tasks. In medical assistant applications, nodes might manage patient monitoring, safety protocols, or environmental awareness.
+
+### Autonomous Drone Node Implementation
+
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import NavSatFix
+from geometry_msgs.msg import Twist
+
+class AutonomousDroneNode(Node):
+    def __init__(self):
+        super().__init__('autonomous_drone')
+        self.gps_publisher = self.create_publisher(NavSatFix, 'drone/gps_data', 10)
+        self.velocity_publisher = self.create_publisher(Twist, 'drone/velocity_cmd', 10)
+
+        # Flight control timer
+        self.flight_timer = self.create_timer(0.1, self.flight_control_callback)
+        self.drone_position = {'x': 0.0, 'y': 0.0, 'z': 0.0}
+        self.waypoint_index = 0
+
+    def flight_control_callback(self):
+        # Autonomous navigation logic
+        target_waypoint = self.get_next_waypoint()
+        velocity_cmd = self.calculate_navigation_velocity(target_waypoint)
+
+        # Publish navigation commands
+        self.velocity_publisher.publish(velocity_cmd)
+
+        # Publish GPS data
+        gps_msg = self.create_gps_message()
+        self.gps_publisher.publish(gps_msg)
+
+def main(args=None):
+    rclpy.init(args=args)
+    drone_node = AutonomousDroneNode()
+    rclpy.spin(drone_node)
+    drone_node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+### Lifecycle Management in Distributed Systems
+
+Distributed computational systems require sophisticated lifecycle management to coordinate startup, operation, and shutdown sequences across multiple nodes. The lifecycle framework ensures that dependent processes initialize in appropriate sequences and that resource allocation follows systematic patterns.
+
+## Data Communication: Asynchronous Information Exchange
+
+Asynchronous data communication enables continuous information exchange between computational nodes without blocking operations. This approach mirrors biological neural networks where information flows continuously without centralized coordination. In autonomous drone applications, sensor data streams continuously while navigation algorithms process information and generate commands.
+
+### Sensor Data Publisher Implementation
+
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image, LaserScan
+from std_msgs.msg import Float32
+
+class SensorDataPublisher(Node):
+    def __init__(self):
+        super().__init__('sensor_publisher')
+        self.camera_publisher = self.create_publisher(Image, 'drone/camera_front', 10)
+        self.lidar_publisher = self.create_publisher(LaserScan, 'drone/lidar_scan', 10)
+        self.altitude_publisher = self.create_publisher(Float32, 'drone/altitude', 10)
+
+        # Sensor data timer
+        self.sensor_timer = self.create_timer(0.033, self.sensor_callback)  # 30 Hz
+
+    def sensor_callback(self):
+        # Simulate sensor data collection
+        camera_data = self.capture_camera_data()
+        lidar_data = self.scan_lidar_data()
+        altitude_data = self.get_altitude_data()
+
+        # Publish sensor information
+        self.camera_publisher.publish(camera_data)
+        self.lidar_publisher.publish(lidar_data)
+        self.altitude_publisher.publish(altitude_data)
+```
+
+### Medical Assistant Data Subscriber
+
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import PoseStamped
+
+class MedicalAssistantSubscriber(Node):
+    def __init__(self):
+        super().__init__('medical_assistant_subscriber')
+        self.patient_monitor_sub = self.create_subscription(
+            Image,
+            'patient_monitor/thermal_camera',
+            self.patient_callback,
+            10
+        )
+        self.navigation_sub = self.create_subscription(
+            PoseStamped,
+            'navigation/target_pose',
+            self.navigation_callback,
+            10
+        )
+
+    def patient_callback(self, msg):
+        # Process patient monitoring data
+        self.get_logger().info('Patient monitoring data received')
+        self.analyze_patient_vitals(msg)
+
+    def navigation_callback(self, msg):
+        # Process navigation target
+        self.get_logger().info(f'Navigation target received: {msg.pose}')
+        self.update_navigation_plan(msg.pose)
+
+def main(args=None):
+    rclpy.init(args=args)
+    medical_subscriber = MedicalAssistantSubscriber()
+    rclpy.spin(medical_subscriber)
+    medical_subscriber.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+## Synchronous Services: Coordinated Computational Requests
+
+Synchronous services enable coordinated computational requests where nodes must receive responses before proceeding. This pattern is essential for safety-critical applications such as medical assistance where confirmation of actions is paramount, or autonomous drone operations where command verification is required.
+
+### Medical Safety Service Implementation
+
+```python
+from std_msgs.srv import Trigger
+import rclpy
+from rclpy.node import Node
+
+class MedicalSafetyService(Node):
+    def __init__(self):
+        super().__init__('medical_safety_service')
+        self.safety_srv = self.create_service(
+            Trigger,
+            'medical_assistant/safety_check',
+            self.safety_check_callback
+        )
+        self.patient_status = "stable"
+
+    def safety_check_callback(self, request, response):
+        # Perform safety assessment
+        safety_status = self.assess_patient_safety()
+
+        if safety_status == "critical":
+            response.success = False
+            response.message = "Critical patient status detected - emergency protocols required"
+        else:
+            response.success = True
+            response.message = "Safety check passed"
+
+        self.get_logger().info(f'Safety assessment: {response.message}')
+        return response
+
+def main(args=None):
+    rclpy.init(args=args)
+    safety_service = MedicalSafetyService()
+    rclpy.spin(safety_service)
+    safety_service.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+### Autonomous Drone Service Client
+
+```python
+from std_msgs.srv import Trigger
+import rclpy
+from rclpy.node import Node
+
+class DroneServiceClient(Node):
+    def __init__(self):
+        super().__init__('drone_service_client')
+        self.client = self.create_client(Trigger, 'drone/emergency_land')
+        while not self.client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('Emergency service not available, waiting...')
+
+    def request_emergency_landing(self):
+        request = Trigger.Request()
+        future = self.client.call_async(request)
+        rclpy.spin_until_future_complete(self, future)
+
+        if future.result() is not None:
+            result = future.result()
+            self.get_logger().info(f'Emergency landing: {result.success}, {result.message}')
+            return result.success
+        else:
+            self.get_logger().error('Emergency service call failed')
+            return False
+
+def main(args=None):
+    rclpy.init(args=args)
+    client = DroneServiceClient()
+
+    # Request emergency landing
+    success = client.request_emergency_landing()
+    client.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+### Communication Pattern Selection Framework
+
+- **Asynchronous Data Streams**: For continuous sensor data, environmental monitoring, and status updates
+- **Synchronous Services**: For safety verification, command confirmation, and critical decision points
+- **Action Interfaces**: For complex operations requiring progress feedback and cancellation capabilities
+
+## Xacro: Advanced Robot Description Framework
+
+Xacro (XML Macros) extends URDF capabilities by enabling parameterized robot descriptions with macro functionality. This approach is particularly valuable for autonomous systems that require configurable geometries or medical assistants with adaptable sensor configurations.
+
+### Autonomous Drone Xacro Definition
+
+```xml
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="autonomous_drone">
+  <xacro:property name="drone_radius" value="0.3"/>
+  <xacro:property name="drone_height" value="0.1"/>
+  <xacro:property name="rotor_arm_length" value="0.4"/>
+
+  <!-- Base drone body -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="${drone_radius}" length="${drone_height}"/>
+      </geometry>
+      <material name="silver">
+        <color rgba="0.7 0.7 0.7 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${drone_radius}" length="${drone_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.2"/>
+    </inertial>
+  </link>
+
+  <!-- Rotor assemblies -->
+  <xacro:macro name="rotor_assembly" params="prefix x_pos y_pos">
+    <link name="${prefix}_rotor">
+      <visual>
+        <geometry>
+          <cylinder radius="0.02" length="0.01"/>
+        </geometry>
+        <material name="black">
+          <color rgba="0 0 0 1"/>
+        </material>
+      </visual>
+    </link>
+    <joint name="${prefix}_rotor_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_rotor"/>
+      <origin xyz="${x_pos} ${y_pos} 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:rotor_assembly prefix="front_left" x_pos="${rotor_arm_length*0.707}" y_pos="${rotor_arm_length*0.707}"/>
+  <xacro:rotor_assembly prefix="front_right" x_pos="${rotor_arm_length*0.707}" y_pos="${-rotor_arm_length*0.707}"/>
+  <xacro:rotor_assembly prefix="rear_left" x_pos="${-rotor_arm_length*0.707}" y_pos="${rotor_arm_length*0.707}"/>
+  <xacro:rotor_assembly prefix="rear_right" x_pos="${-rotor_arm_length*0.707}" y_pos="${-rotor_arm_length*0.707}"/>
+
+  <!-- Sensor mounts -->
+  <joint name="camera_mount_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.1 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_link"/>
+</robot>
+```
+
+## Research Exercise: Distributed System Implementation
+
+Implement a distributed computational framework for either autonomous drone coordination or medical assistant systems:
+
+1. Create a distributed node system for environmental monitoring
+2. Implement safety verification services
+3. Design parameterized robot descriptions for configurable systems
+
+### Implementation Steps:
+
+1. **Design distributed architecture** for your chosen application (drone or medical assistant)
+2. **Implement sensor processing nodes** for environmental data
+3. **Create safety service nodes** for critical decision points
+4. **Develop configurable robot descriptions** using Xacro
+5. **Test system coordination** through simulated scenarios
+
+### Research Outcomes:
+
+Upon completion, researchers will understand:
+- Distributed computational architecture design principles
+- Asynchronous data stream management
+- Synchronous service coordination for safety-critical applications
+- Parameterized robot description frameworks

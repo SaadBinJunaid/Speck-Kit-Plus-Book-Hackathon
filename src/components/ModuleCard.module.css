@@ -1,0 +1,198 @@
+.moduleCard {
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid;
+  border-radius: 16px;
+  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
+}
+
+.moduleCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: transform 0.5s ease;
+  z-index: 0;
+}
+
+.moduleCard:hover::before {
+  transform: rotate(45deg) translate(20%, 20%);
+}
+
+.moduleCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.moduleCard:active {
+  transform: translateY(-5px) scale(1.01);
+}
+
+.cardHeader {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cardIcon {
+  font-size: 2.5rem;
+  margin-right: 0.75rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.moduleCard:hover .cardIcon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.cardTitle {
+  display: inline;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ifm-color-text);
+}
+
+.cardDescription {
+  padding: 0 1.5rem;
+  flex-grow: 1;
+  color: var(--ifm-color-text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.cardFooter {
+  padding: 1.5rem;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.learnMoreText {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  transition: all 0.3s ease;
+}
+
+.moduleCard:hover .learnMoreText {
+  color: var(--ifm-color-secondary);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Purple theme */
+.module-card-purple-light {
+  border-color: #8b5cf6; /* Tailwind purple-500 */
+  background-color: #f5f3ff; /* Tailwind purple-50 */
+  color: #5b21b6; /* Tailwind purple-800 */
+}
+
+.module-card-purple-light:hover {
+  background-color: #ede9fe; /* Tailwind purple-100 */
+}
+
+.module-card-purple-dark {
+  border-color: #a78bfa; /* Tailwind purple-400 */
+  background-color: #4c1d95; /* Tailwind purple-900 */
+  color: #c4b5fd; /* Tailwind purple-200 */
+}
+
+.module-card-purple-dark:hover {
+  background-color: #5b21b6; /* Tailwind purple-800 */
+}
+
+/* Cyan theme */
+.module-card-cyan-light {
+  border-color: #06b6d4; /* Tailwind cyan-500 */
+  background-color: #ecfeff; /* Tailwind cyan-50 */
+  color: #0e7490; /* Tailwind cyan-800 */
+}
+
+.module-card-cyan-light:hover {
+  background-color: #cffafe; /* Tailwind cyan-100 */
+}
+
+.module-card-cyan-dark {
+  border-color: #22d3ee; /* Tailwind cyan-400 */
+  background-color: #0c4a6e; /* Tailwind cyan-900 */
+  color: #67e8f9; /* Tailwind cyan-200 */
+}
+
+.module-card-cyan-dark:hover {
+  background-color: #0e7490; /* Tailwind cyan-800 */
+}
+
+/* Slate theme */
+.module-card-slate-light {
+  border-color: #64748b; /* Tailwind slate-500 */
+  background-color: #f1f5f9; /* Tailwind slate-100 */
+  color: #334155; /* Tailwind slate-700 */
+}
+
+.module-card-slate-light:hover {
+  background-color: #e2e8f0; /* Tailwind slate-200 */
+}
+
+.module-card-slate-dark {
+  border-color: #94a3b8; /* Tailwind slate-400 */
+  background-color: #0f172a; /* Tailwind slate-900 */
+  color: #cbd5e1; /* Tailwind slate-200 */
+}
+
+.module-card-slate-dark:hover {
+  background-color: #1e293b; /* Tailwind slate-800 */
+}
+
+/* Teal theme */
+.module-card-teal-light {
+  border-color: #14b8a6; /* Tailwind teal-500 */
+  background-color: #f0fdfa; /* Tailwind teal-50 */
+  color: #0f766e; /* Tailwind teal-800 */
+}
+
+.module-card-teal-light:hover {
+  background-color: #ccfbf1; /* Tailwind teal-100 */
+}
+
+.module-card-teal-dark {
+  border-color: #5eead4; /* Tailwind teal-400 */
+  background-color: #115e59; /* Tailwind teal-900 */
+  color: #94f7e9; /* Tailwind teal-200 */
+}
+
+.module-card-teal-dark:hover {
+  background-color: #137770; /* Tailwind teal-800 */
+}
+
+/* Indigo theme */
+.module-card-indigo-light {
+  border-color: #6366f1; /* Tailwind indigo-500 */
+  background-color: #eef2ff; /* Tailwind indigo-50 */
+  color: #4f46e5; /* Tailwind indigo-700 */
+}
+
+.module-card-indigo-light:hover {
+  background-color: #e0e7ff; /* Tailwind indigo-100 */
+}
+
+.module-card-indigo-dark {
+  border-color: #818cf8; /* Tailwind indigo-400 */
+  background-color: #312e81; /* Tailwind indigo-900 */
+  color: #c7d2fe; /* Tailwind indigo-200 */
+}
+
+.module-card-indigo-dark:hover {
+  background-color: #4f46e5; /* Tailwind indigo-700 */
+}

@@ -4,27 +4,446 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/* Deep Purple & Neon Cyan theme with modern tech aesthetics */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #7e22ce; /* Deep Purple-600 */
+  --ifm-color-primary-dark: #6b21a8; /* Deep Purple-700 */
+  --ifm-color-primary-darker: #581c87; /* Deep Purple-800 */
+  --ifm-color-primary-darkest: #4a154b; /* Deep Purple-900 */
+  --ifm-color-primary-light: #a855f7; /* Purple-500 */
+  --ifm-color-primary-lighter: #c4b5fd; /* Purple-400 */
+  --ifm-color-primary-lightest: #ddd6fe; /* Purple-300 */
+
+  /* Neon Cyan accent colors */
+  --ifm-color-secondary: #06b6d4; /* Cyan-500 */
+  --ifm-color-secondary-dark: #0891b2; /* Cyan-600 */
+  --ifm-color-secondary-darker: #0e7490; /* Cyan-700 */
+  --ifm-color-secondary-darkest: #155e75; /* Cyan-800 */
+  --ifm-color-secondary-light: #22d3ee; /* Cyan-400 */
+  --ifm-color-secondary-lighter: #67e8f9; /* Cyan-300 */
+  --ifm-color-secondary-lightest: #a5f3fc; /* Cyan-200 */
+
+  --ifm-color-text: #1e293b; /* Slate-800 - high contrast text */
+  --ifm-color-text-secondary: #64748b; /* Slate-500 - secondary text */
+  --ifm-color-text-tertiary: #94a3b8; /* Slate-400 - tertiary text */
+  --ifm-color-background: #ffffff;
+  --ifm-color-gray-100: #f8fafc; /* Slate-50 */
+  --ifm-color-gray-200: #f1f5f9; /* Slate-100 */
+  --ifm-color-gray-300: #e2e8f0; /* Slate-200 */
+  --ifm-color-gray-400: #cbd5e1; /* Slate-300 */
+  --ifm-color-gray-500: #94a3b8; /* Slate-400 */
+  --ifm-color-gray-600: #64748b; /* Slate-500 */
+  --ifm-color-gray-700: #475569; /* Slate-600 */
+  --ifm-color-gray-800: #334155; /* Slate-700 */
+  --ifm-color-gray-900: #1e293b; /* Slate-800 */
+
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(126, 34, 206, 0.1); /* Deep Purple-600 with low opacity */
+
+  /* Glassmorphism variables */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+/* Dark mode with Deep Purple & Neon Cyan theme */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #a855f7; /* Purple-500 */
+  --ifm-color-primary-dark: #7e22ce; /* Purple-600 */
+  --ifm-color-primary-darker: #6b21a8; /* Purple-700 */
+  --ifm-color-primary-darkest: #581c87; /* Purple-800 */
+  --ifm-color-primary-light: #c4b5fd; /* Purple-400 */
+  --ifm-color-primary-lighter: #ddd6fe; /* Purple-300 */
+  --ifm-color-primary-lightest: #ede9fe; /* Purple-200 */
+
+  --ifm-color-secondary: #22d3ee; /* Cyan-400 */
+  --ifm-color-secondary-dark: #06b6d4; /* Cyan-500 */
+  --ifm-color-secondary-darker: #0891b2; /* Cyan-600 */
+  --ifm-color-secondary-darkest: #0e7490; /* Cyan-700 */
+  --ifm-color-secondary-light: #67e8f9; /* Cyan-300 */
+  --ifm-color-secondary-lighter: #a5f3fc; /* Cyan-200 */
+  --ifm-color-secondary-lightest: #ccfbf1; /* Cyan-100 */
+
+  --ifm-color-text: #f1f5f9; /* Slate-200 - high contrast text in dark mode */
+  --ifm-color-text-secondary: #cbd5e1; /* Slate-300 - secondary text in dark mode */
+  --ifm-color-text-tertiary: #94a3b8; /* Slate-400 - tertiary text in dark mode */
+  --ifm-color-background: #0f172a; /* Slate-900 */
+
+  --docusaurus-highlighted-code-line-bg: rgba(168, 85, 247, 0.2); /* Purple-500 with low opacity */
+
+  /* Glassmorphism variables for dark mode */
+  --glass-bg: rgba(30, 41, 59, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Modern tech-focused typography */
+html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+code, .code-block {
+  font-family: 'Roboto Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace !important;
+}
+
+/* Hero section redesign with gradient background */
+.heroBanner {
+  background: linear-gradient(135deg, #7e22ce 0%, #a855f7 50%, #06b6d4 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Add subtle technical pattern overlay */
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+  pointer-events: none;
+}
+
+.hero__title {
+  color: white;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero__subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Redesigned button with vibrant gradient and glow effect */
+.button {
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  color: white;
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6); /* Neon Cyan to Electric Purple */
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.button:hover::before {
+  left: 100%;
+}
+
+.button--secondary {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6); /* Neon Cyan to Electric Purple */
+  color: white;
+  border: none;
+}
+
+.button--secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.8), 0 0 30px rgba(139, 92, 246, 0.6); /* Glow effect */
+}
+
+/* Module card redesign with glassmorphism and unique hover effects */
+.moduleCard {
+  min-height: 250px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid;
+  border-radius: 16px;
+  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
+}
+
+.moduleCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: transform 0.5s ease;
+  z-index: 0;
+}
+
+.moduleCard:hover::before {
+  transform: rotate(45deg) translate(20%, 20%);
+}
+
+.moduleCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: var(--ifm-color-secondary-light);
+}
+
+.moduleCard:active {
+  transform: translateY(-5px) scale(1.01);
+}
+
+/* Card content styling */
+.cardHeader {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cardIcon {
+  font-size: 2.5rem;
+  margin-right: 0.75rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.moduleCard:hover .cardIcon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.cardTitle {
+  display: inline;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ifm-color-text);
+}
+
+.cardDescription {
+  padding: 0 1.5rem;
+  flex-grow: 1;
+  color: var(--ifm-color-text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.cardFooter {
+  padding: 1.5rem;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.learnMoreText {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  transition: all 0.3s ease;
+}
+
+.moduleCard:hover .learnMoreText {
+  color: var(--ifm-color-secondary);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .col--3 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  .hero__title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .col--3 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .heroBanner {
+    padding: 2rem 0;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .button {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--ifm-color-secondary-light);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Better focus styles for module cards */
+.moduleCard:focus {
+  outline: 3px solid var(--ifm-color-secondary-light);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3);
+}
+
+/* Improve contrast for code blocks */
+.code-block {
+  background-color: var(--ifm-color-gray-100);
+  color: var(--ifm-color-text);
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-gray-300);
+}
+
+/* Footer redesign */
+.footer {
+  background: linear-gradient(135deg, #581c87 0%, #1e293b 100%);
+  color: white;
+  padding: 3rem 0 2rem;
+}
+
+.footer a {
+  color: var(--ifm-color-secondary-light);
+  transition: all 0.3s ease;
+}
+
+.footer a:hover {
+  color: var(--ifm-color-secondary-lighter);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+/* Navbar redesign */
+.navbar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar__title {
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+.navbar__link {
+  color: var(--ifm-color-text);
+  transition: all 0.3s ease;
+}
+
+.navbar__link:hover {
+  color: var(--ifm-color-secondary);
+}
+
+/* Sidebar styling */
+.menu {
+  background: var(--glass-bg);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.menu__link {
+  transition: all 0.3s ease;
+}
+
+.menu__link:hover {
+  background: var(--ifm-color-primary-light);
+  color: white;
+}
+
+/* Table styling */
+.table-of-contents__link {
+  transition: all 0.2s ease;
+}
+
+.table-of-contents__link:hover {
+  color: var(--ifm-color-secondary);
+}
+
+/* Code block enhancements */
+.prism-code {
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Blockquote styling */
+blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  background: var(--ifm-color-gray-100);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Better link contrast */
+a {
+  color: var(--ifm-color-primary-light);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--ifm-color-secondary-light);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+}
+
+/* Custom scrollbar for modern feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ifm-color-gray-200);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-primary-dark);
 }

@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.pycache
+.git
+.gitignore
+*.log
+*.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
